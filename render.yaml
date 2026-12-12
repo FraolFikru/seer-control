@@ -1,0 +1,19 @@
+# SEER Control on Render (Docker). Its database must be PostgreSQL (e.g. a Neon
+# database "seer_control"): Render's own disk is wiped on every deploy.
+services:
+  - type: web
+    name: seer-control
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL           # postgresql://…/seer_control?sslmode=require
+        sync: false
+      - key: ADMIN_USERNAME         # the first admin; changing these is also how you get back in
+        sync: false
+      - key: ADMIN_PASSWORD         # 10+ characters
+        sync: false
+      - key: PHARMACY_SERVER_URL    # the pharmacy server, e.g. https://pharmacy-management-0dwy.onrender.com
+        sync: false
+      - key: PHARMACY_SERVER_TOKEN  # the same value as CONTROL_TOKEN on that server
+        sync: false
