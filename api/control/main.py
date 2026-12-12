@@ -62,6 +62,9 @@ def create_app(database_url: str | None = None, *, http: httpx.Client | None = N
         response.headers.setdefault("X-Frame-Options", "DENY")
         response.headers.setdefault("X-Content-Type-Options", "nosniff")
         response.headers.setdefault("Referrer-Policy", "no-referrer")
+        if request.url.path.startswith("/api/"):
+            # Never kept by a browser or a proxy: admin data, and where a pharmacy lives (it can move).
+            response.headers.setdefault("Cache-Control", "no-store")
         return response
 
     @app.exception_handler(AuthError)

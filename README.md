@@ -10,7 +10,7 @@ the pharmacies and never holds their data.
 | **New pharmacy** | Creates the pharmacy on a pharmacy server: its **own database** (with the starter product list), its name, the owner's login, and its **pharmacy code** (e.g. `7K2Q-9XMD`). Shows a handover sheet to print: code, username, password (shown once). |
 | **Add existing** | Puts a pharmacy that already has its database (the first pharmacy) in the controller. |
 | **One pharmacy** | Its numbers and health, how to connect a PC, its details (owner, phone, city, plan, notes), a new owner password (also unlocks the login), suspend / reactivate, and its activity. |
-| **Servers** | The pharmacy servers and their keys. After moving a server, put its new address here: the pharmacies' PCs follow it the next time they start. |
+| **Servers** | The pharmacy servers and their keys. After moving a server, put its new address here: PCs and browsers set up with a pharmacy code follow within minutes (at the latest when they next start), still signed in. |
 | **Admins / Activity** | Who may use the controller, and who did what. |
 
 **What it never sees:** single sales, customers or patients. A pharmacy server only hands over

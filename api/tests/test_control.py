@@ -60,6 +60,7 @@ def test_lookup_of_an_unknown_code_and_who_may_call_it(tmp_path, monkeypatch):
     r = ctl.get("/api/lookup/ZZZZ-9999", headers={"Origin": "https://pharmacy-counter.vercel.app"})
     assert r.status_code == 404 and r.json()["error"]["code"] == "unknown_pharmacy"
     assert r.headers.get("access-control-allow-origin") == "*"   # pharmacy websites may ask
+    assert r.headers.get("cache-control") == "no-store"          # never kept: a pharmacy can move
     pre = ctl.options("/api/overview", headers={"Origin": "https://evil.example", "Access-Control-Request-Method": "GET",
                                                 "Access-Control-Request-Headers": "authorization"})
     assert "authorization" not in (pre.headers.get("access-control-allow-headers") or "").lower()  # admin calls: not from other sites
