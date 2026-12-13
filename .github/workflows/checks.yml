@@ -1,0 +1,40 @@
+# Runs on every push and pull request. The controller's tests drive the REAL
+# pharmacy server: Pharmacy-Management is checked out next to this repo (it is
+# public). Until it has "many pharmacies" support on its main branch, the tests
+# that need it are skipped and the others still run.
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: FraolFikru/Pharmacy-Management
+          path: pharmacy-management
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r api/requirements-dev.txt -r pharmacy-management/api/requirements.txt
+      - run: python -m pytest -q -rs
+        working-directory: api
+        env:
+          PHARMACY_API_DIR: ${{ github.workspace }}/pharmacy-management/api
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Type-check and build the web app
+        working-directory: web
+        run: npm ci --no-audit --no-fund && npm run build

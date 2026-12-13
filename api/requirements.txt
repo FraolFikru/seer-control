@@ -1,0 +1,5 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+httpx>=0.27
+# PostgreSQL in the cloud (Neon). Tests and a laptop can use SQLite instead.
+psycopg[binary]>=3.2,<4
