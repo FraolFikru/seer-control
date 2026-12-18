@@ -135,11 +135,28 @@ def set_password(conn: Conn, admin_id: int, password: str) -> None:
         conn.execute("DELETE FROM admin_sessions WHERE admin_id = ?", (admin_id,))
 
 
+def _say(msg: str) -> None:
+    """One line in the server log (Render -> Logs). Never the password itself."""
+    print(f"[SEER Control] {msg}", flush=True)
+
+
 def ensure_admin_from_env(conn: Conn) -> None:
-    """ADMIN_USERNAME + ADMIN_PASSWORD: that admin exists, is active, and has that password."""
-    username = (os.environ.get("ADMIN_USERNAME") or "").strip().lower()
-    password = os.environ.get("ADMIN_PASSWORD") or ""
-    if not username or len(password) < 10 or not USERNAME.fullmatch(username):
+    """ADMIN_USERNAME + ADMIN_PASSWORD: that admin exists, is active, and has that password.
+
+    Says in the log what it did, or why it did nothing, so a reset that didn't
+    take is easy to see. Spaces or quotes around the values (easy to paste into
+    a host's settings by mistake) are ignored."""
+    username = (os.environ.get("ADMIN_USERNAME") or "").strip().strip("\"'").strip().lower()
+    password = (os.environ.get("ADMIN_PASSWORD") or "").strip().strip("\"'")
+    if not username and not password:
+        _say("ADMIN_USERNAME / ADMIN_PASSWORD not set: no admin was created or reset.")
+        return
+    if not USERNAME.fullmatch(username):
+        _say(f"ADMIN_USERNAME {username!r} not used: 2-40 letters, digits, '.', '_' or '-' only. No admin was reset.")
+        return
+    if len(password) < 10:
+        _say(f"ADMIN_PASSWORD for '{username}' not used: it has {len(password)} characters, it needs 10 or more. "
+             "The old password still works.")
         return
     existing = conn.one("SELECT id, pw_hash, active FROM admins WHERE username = ?", (username,))
     try:
@@ -148,9 +165,15 @@ def ensure_admin_from_env(conn: Conn) -> None:
                 if not existing["active"] or not check_password(password, existing["pw_hash"]):
                     conn.execute("UPDATE admins SET pw_hash = ?, active = ?, failed_attempts = 0, locked_until = NULL "
                                  "WHERE id = ?", (hash_password(password), True, existing["id"]))
+                    _say(f"Admin '{username}': password set from ADMIN_PASSWORD ({len(password)} characters), "
+                         "login unlocked.")
+                else:
+                    _say(f"Admin '{username}': ADMIN_PASSWORD already in use, nothing to change.")
             else:
                 conn.execute("INSERT INTO admins (username, full_name, pw_hash, active, created_at) VALUES (?, ?, ?, ?, ?)",
                              (username, os.environ.get("ADMIN_NAME") or username.title(), hash_password(password), True, now()))
-    except Exception:  # a second worker did it at the same moment
+                _say(f"Admin '{username}' created from ADMIN_USERNAME / ADMIN_PASSWORD.")
+    except Exception as e:  # usually a second worker did it at the same moment
         if conn.dialect == "postgres":
             conn.raw.rollback()
+        _say(f"Admin '{username}': could not save the password ({type(e).__name__}: {e}).")
