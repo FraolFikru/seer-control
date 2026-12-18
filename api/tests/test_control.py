@@ -25,7 +25,7 @@ def pharmacy_login(server, code, username, password):
     return server.client.post(f"/p/{code}/api/auth/login", json={"username": username, "password": password})
 
 
-# ---------------------------------------------------------------- admins (no pharmacy server needed)
+# --- Admins (no pharmacy server needed) -------------------------------------
 def test_admins_sign_in_and_are_locked_out_after_wrong_tries(tmp_path, monkeypatch):
     ctl = controller(tmp_path, monkeypatch)
     assert ctl.get("/api/overview").status_code == 401
@@ -66,7 +66,7 @@ def test_lookup_of_an_unknown_code_and_who_may_call_it(tmp_path, monkeypatch):
     assert "authorization" not in (pre.headers.get("access-control-allow-headers") or "").lower()  # admin calls: not from other sites
 
 
-# ---------------------------------------------------------------- with a pharmacy server
+# --- With a pharmacy server -------------------------------------------------
 def test_a_new_pharmacy_gets_its_database_owner_login_and_code(setup):
     made = new_pharmacy(setup.admin)
     p, owner = made["pharmacy"], made["owner"]

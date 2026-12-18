@@ -48,8 +48,8 @@ databases stay on the pharmacy servers.
    | setting | what it is |
    |---|---|
    | `DATABASE_URL` | the controller's database: the Neon address ending in `/seer_control`. Must be PostgreSQL on Render (its disk is wiped on every deploy). |
-   | `ADMIN_USERNAME` / `ADMIN_PASSWORD` | the first admin (password 10+ characters). On every start this admin exists with this password, so changing it is also how you get back in. |
-   | `PHARMACY_SERVER_URL` | the pharmacy server, e.g. `https://pharmacy-management-0dwy.onrender.com` |
+   | `ADMIN_USERNAME` / `ADMIN_PASSWORD` | the first admin (password 10+ characters). On every start this admin exists with this password, so changing it is also how you get back in. The log shows a `[SEER Control]` line saying whether the password was set or why it was ignored (e.g. too short). |
+   | `PHARMACY_SERVER_URL` | the pharmacy server, e.g. `https://pharmacy-api.example.et` |
    | `PHARMACY_SERVER_TOKEN` | the same value as `CONTROL_TOKEN` on that server |
 
 4. **Open it and sign in.** The first pharmacy shows under *On a server, not in the controller yet*:

@@ -136,7 +136,7 @@ def set_password(conn: Conn, admin_id: int, password: str) -> None:
 
 
 def _say(msg: str) -> None:
-    """One line in the server log (Render -> Logs). Never the password itself."""
+    """One line in the server log (the host's logs). Never the password itself."""
     print(f"[SEER Control] {msg}", flush=True)
 
 

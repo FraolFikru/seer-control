@@ -2,7 +2,7 @@
 
     DATABASE_URL            the controller's own database (default: sqlite file in data/)
     ADMIN_USERNAME / ADMIN_PASSWORD   the first admin (and how to get back in)
-    PHARMACY_SERVER_URL     the first pharmacy server, e.g. https://pharmacy-management-0dwy.onrender.com
+    PHARMACY_SERVER_URL     the first pharmacy server, e.g. https://pharmacy-api.example.et
     PHARMACY_SERVER_TOKEN   that server's CONTROL_TOKEN
 
     uvicorn control.main:app --app-dir api      # or: python -m control serve
@@ -83,7 +83,7 @@ def create_app(database_url: str | None = None, *, http: httpx.Client | None = N
     async def _http(_: Request, exc: StarletteHTTPException) -> JSONResponse:
         return _error(exc.status_code, {404: "not_found", 405: "method_not_allowed"}.get(exc.status_code, "error"), str(exc.detail))
 
-    # ------------------------------------------------------------ dependencies
+    # --- Dependencies -------------------------------------------------------
     def get_conn(request: Request) -> Iterator[Conn]:
         c = request.app.state.db.connect()
         try:
@@ -110,7 +110,7 @@ def create_app(database_url: str | None = None, *, http: httpx.Client | None = N
     def http_of(request: Request) -> httpx.Client:
         return request.app.state.http
 
-    # ------------------------------------------------------------ routes
+    # --- Routes -------------------------------------------------------------
     @app.get("/api/health")
     def health(c: Conn = Depends(get_conn)):
         c.scalar("SELECT 1")
@@ -224,7 +224,7 @@ def create_app(database_url: str | None = None, *, http: httpx.Client | None = N
     def activity(a: dict = Depends(admin), c: Conn = Depends(get_conn)):
         return {"activity": service.activity(c)}
 
-    # ------------------------------------------------------------ the web app
+    # --- The web app --------------------------------------------------------
     if web_dist and (web_dist / "index.html").exists():
         app.mount("/", StaticFiles(directory=web_dist, html=True), name="web")
     else:

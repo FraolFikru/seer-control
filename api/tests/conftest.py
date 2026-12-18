@@ -1,4 +1,4 @@
-"""Test setup. The controller is tested against the REAL pharmacy server
+"""Test setup. The controller is tested against the real pharmacy server
 (Pharmacy-Management/api), run in-process: set PHARMACY_API_DIR to its api/ folder.
 CI checks Pharmacy-Management out next to this repo. Without it, the tests that need
 a pharmacy server are skipped and the rest still run.

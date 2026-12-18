@@ -48,7 +48,7 @@ def audit(conn: Conn, admin: dict | None, action: str, code: str | None = None, 
                      (admin["id"] if admin else None, action, code, json.dumps(details, default=str) if details else None, now()))
 
 
-# ---------------------------------------------------------------- servers
+# --- Servers ----------------------------------------------------------------
 def servers(conn: Conn) -> list[dict]:
     return conn.all("SELECT * FROM servers ORDER BY id")
 
@@ -118,7 +118,7 @@ def ensure_server_from_env(conn: Conn, environ=os.environ) -> None:
                      ("Main server", url, "PHARMACY_SERVER_TOKEN", now()))
 
 
-# ---------------------------------------------------------------- pharmacies
+# --- Pharmacies -------------------------------------------------------------
 def _row(conn: Conn, code: Any) -> dict:
     c = normalize_code(code)
     row = conn.one("SELECT * FROM pharmacies WHERE code = ?", (c,)) if c else None

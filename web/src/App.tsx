@@ -11,7 +11,7 @@ import PharmacyPage from "./pages/Pharmacy";
 import Pharmacies from "./pages/Pharmacies";
 import Servers from "./pages/Servers";
 
-// Pages live in the address after "#", like the pharmacy apps: #/, #/new, #/p/7K2Q9XMD …
+// Pages live in the address after "#", as in the pharmacy apps: #/, #/new, #/p/7K2Q9XMD …
 type Route =
   | { page: "pharmacies" } | { page: "new" } | { page: "existing" } | { page: "pharmacy"; code: string }
   | { page: "servers" } | { page: "admins" } | { page: "activity" };

@@ -21,7 +21,7 @@ class Conn:
         self.dialect = dialect
         self._in_tx = False
 
-    # -- dialect helpers -------------------------------------------------
+    # --- Dialect helpers ----------------------------------------------------
     @property
     def for_update(self) -> str:
         return " FOR UPDATE" if self.dialect == "postgres" else ""
@@ -61,7 +61,7 @@ class Conn:
                 row[k] = v.isoformat()
         return row
 
-    # -- execution -------------------------------------------------------
+    # --- Execution ----------------------------------------------------------
     def execute(self, sql: str, params: Iterable[Any] = ()) -> Any:
         cur = self.raw.cursor()
         cur.execute(self._sql(sql), self._params(params))

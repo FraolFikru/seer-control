@@ -4,7 +4,7 @@ import type { Session } from "../api";
 import { api } from "../api";
 import { Alert, Button } from "../components/ui";
 
-/** Sign in, like the pharmacy apps: username + password. For the people who own SEER Pharmacy. */
+/** Sign-in for the people who own SEER Pharmacy: username + password. */
 export default function Login({ onSignedIn }: { onSignedIn: (s: Session) => void }) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
